@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_station
+    columns:
+      - name: station_key
+        data_tests: [not_null, unique]
+
+  - name: dim_product
+    columns:
+      - name: product_key
+        data_tests: [not_null, unique]
+
+  - name: fct_fuel_price
+    columns:
+      - name: price_observation_key
+        data_tests: [not_null, unique]
+      - name: station_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_station')
+              field: station_key
+
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
