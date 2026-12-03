@@ -1,1 +1,9 @@
 
+version: 2
+
+sources:
+  - name: fuelwatch_bronze
+    database: FUELWATCH_DB
+    schema: BRONZE
+    tables:
+      - name: raw_fuel_prices
