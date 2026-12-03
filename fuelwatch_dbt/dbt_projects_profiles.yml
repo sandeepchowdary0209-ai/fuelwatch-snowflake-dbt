@@ -1,0 +1,12 @@
+fuelwatch_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: 'not needed'
+      user: 'not needed'
+      role: FUELWATCH_DBT
+      warehouse: FUELWATCH_WH
+      database: FUELWATCH_DB
+      schema: ANALYTICS
+      threads: 8
